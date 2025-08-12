@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thêm Hóa đơn</title>
+    <th:context th:replace="base :: resources"></th:context>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div th:replace="base :: navbar"></div>
+
+        <!-- Main Content -->
+        <main class="col-md-10 ms-sm-auto col-lg-10 px-4">
+            <div class="py-4 text-center">
+                <h2 class="mb-0">🧾 Thêm Hóa đơn mới</h2>
+                <small class="text-muted">Nhập thông tin chi tiết hóa đơn</small>
+            </div>
+
+            <div class="card shadow-sm mb-5">
+                <div class="card-body p-4">
+                    <form th:action="@{/invoice/add/{userId}(userId=${userId})}" th:object="${invoice}" method="post">
+                        <!-- Loại hóa đơn -->
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-semibold">Loại hóa đơn</label>
+                            <select class="form-select" id="name" th:field="*{name}" required>
+                                <option value="" disabled selected>-- Chọn loại hóa đơn --</option>
+                                <option value="Phí quản lý">Phí quản lý</option>
+                                <option value="Phí giữ xe">Phí giữ xe</option>
+                                <option value="Phí dịch vụ">Phí dịch vụ</option>
+                                <option value="Khác">Khác</option>
+                            </select>
+                        </div>
+
+                        <!-- Số tiền -->
+                        <div class="mb-3">
+                            <label for="total" class="form-label fw-semibold">Số tiền</label>
+                            <input type="number" class="form-control" id="total" th:field="*{total}" required min="0"
+                                   placeholder="Nhập số tiền (VNĐ)">
+                        </div>
+
+                        <!-- Trạng thái -->
+                        <div class="mb-4">
+                            <label for="isPaid" class="form-label fw-semibold">Trạng thái</label>
+                            <select class="form-select" id="isPaid" th:field="*{isPaid}" required>
+                                <option value="" disabled selected>-- Chọn trạng thái --</option>
+                                <option value="Chưa thanh toán">Chưa thanh toán</option>
+                                <option value="Đã thanh toán">Đã thanh toán</option>
+                                <option value="Chờ xác minh">Chờ xác minh</option>
+                            </select>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-end">
+                            <a th:href="@{/invoices}" class="btn btn-outline-secondary me-2">Quay lại</a>
+                            <button type="submit" class="btn btn-primary">💾 Lưu hóa đơn</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>
